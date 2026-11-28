@@ -1,0 +1,20 @@
+#!/bin/bash
+# run a program inside its own rootful Xwayland window
+
+fifo=$(mktemp -u)
+mkfifo "$fifo"
+
+# Xwayland writes the display number to fd 3 once it's ready
+Xwayland -displayfd 3 3>"$fifo" &
+XWAYLAND_PID=$!
+
+cleanup() {
+    kill "$XWAYLAND_PID" 2>/dev/null
+    rm -f "$fifo"
+}
+trap cleanup EXIT INT TERM
+
+read -r num < "$fifo"
+[ -n "$num" ] || { echo "Xwayland failed to start" >&2; exit 1; }
+
+env -u WAYLAND_DISPLAY DISPLAY=":$num" "$@"
