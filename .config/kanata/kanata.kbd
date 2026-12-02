@@ -1,15 +1,15 @@
-;; kanata config for all my non-programmable boards:
-;; the kinesis freestyle 2 and the thinkpad(euro) keyboards
+;; kanata config for my thinkpad (euro) keyboard
+;; based on my corne config
 
 (defcfg
   process-unmapped-keys yes
 )
 
 (defsrc
-  tab                                    i
+  tab                                   u
   caps      a       s    d    f    g    h    j    k    l    ;    '
-  lsft   <           v                                  n  m       rsft
-                                spc
+    <           c
+                lalt                spc         ralt
 )
 
 (defalias
@@ -27,17 +27,18 @@
   ;; other ergo mods
   MOD_CAPS bspc
 
-  MOD_LSFT (tap-hold 50 250 esc (layer-while-held arrow))
   ;; the extra key next to lsft on this euro layout thinkpad, no-op on us layout
-  MOD_EX (tap-hold 50 250 esc (layer-while-held arrow))
+  MOD_EX (tap-hold 50 250 \ (layer-while-held arrow))
 
-  MOD_RSFT \
+  MOD_SPC (tap-hold 50 250 spc (layer-while-held nav))
 
-  MOD_SPC  (tap-hold 50 250 spc (layer-while-held nav))
+  ;; like the corne's thumb keys
+  MOD_LALT esc
+  MOD_RALT (tap-dance 200 (esc ret))
 
   ;; tmux macros for last tab and new tab
-  MOD_N (tap-hold 50 250 n (macro C-a u))
-  MOD_M (tap-hold 50 250 m (macro C-a c))
+  MOD_U (tap-hold 50 250 u (macro C-a u))
+  MOD_C (tap-hold 50 250 c (macro C-a c))
 )
 
 (defalias
@@ -53,13 +54,7 @@
   NAV_colon 0
   NAV_QUOTE -
   NAV_TAB grv
-  NAV_RSFT =
-)
-
-(defalias
-  ;; ergo enter and escape
-  DOUBLE_I(tap-dance 200 (i ret))
-  DOUBLE_V(tap-dance 200 (v esc))
+  NAV_SLASH =
 )
 
 (defalias
@@ -71,23 +66,24 @@
 )
 
 (deflayer base
-  tab                                @DOUBLE_I
-  @MOD_CAPS   @MOD_A @MOD_S @MOD_D @MOD_F  g   h    @MOD_J @MOD_K @MOD_L @MOD_colon '
-  @MOD_LSFT @MOD_EX          @DOUBLE_V       @MOD_N     @MOD_M         @MOD_RSFT
-                                     @MOD_SPC
+  tab                                    @MOD_U
+  @MOD_CAPS   @MOD_A @MOD_S @MOD_D @MOD_F  h   j    @MOD_J @MOD_K @MOD_L @MOD_colon '
+        @MOD_EX     @MOD_C                                  _
+                    @MOD_LALT                 @MOD_SPC          @MOD_RALT
 )
 
 (deflayer nav
-  @NAV_TAB                                @DOUBLE_I
+  @NAV_TAB                            @MOD_U
   @MOD_CAPS  @NAV_A @NAV_S @NAV_D @NAV_F @NAV_G @NAV_H @NAV_J @NAV_K @NAV_L @NAV_colon @NAV_QUOTE
-  @MOD_LSFT @MOD_EX   @DOUBLE_V       @MOD_N       @MOD_M    @NAV_RSFT
-                                    _
+    @MOD_EX     @MOD_C                                 @NAV_SLASH
+               @MOD_LALT                     _          @MOD_RALT
 )
 
+;; TODO:
 (deflayer arrow
-  _                                         _
-  _ _ _ _ _ _ @ARROW_H @ARROW_J @ARROW_K @ARROW_L _ _
-  _   _    _      _   _            _
-                            _
+  _                                   _
+  _      _       _    _    _    _    @ARROW_H    @ARROW_J    @ARROW_K    @ARROW_L    _    _
+    _           _
+                _                _         _
 )
 
