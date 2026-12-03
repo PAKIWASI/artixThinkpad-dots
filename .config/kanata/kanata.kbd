@@ -8,7 +8,7 @@
 (defsrc
   tab                                   u
   caps      a       s    d    f    g    h    j    k    l    ;    '
-    <           c
+    <           c                                       /
                 lalt                spc         ralt
 )
 
@@ -34,7 +34,7 @@
 
   ;; like the corne's thumb keys
   MOD_LALT esc
-  MOD_RALT (tap-dance 200 (esc ret))
+  MOD_RALT ret
 
   ;; tmux macros for last tab and new tab
   MOD_U (tap-hold 50 250 u (macro C-a u))
@@ -67,7 +67,7 @@
 
 (deflayer base
   tab                                    @MOD_U
-  @MOD_CAPS   @MOD_A @MOD_S @MOD_D @MOD_F  h   j    @MOD_J @MOD_K @MOD_L @MOD_colon '
+  @MOD_CAPS   @MOD_A @MOD_S @MOD_D @MOD_F  g   h @MOD_J @MOD_K @MOD_L @MOD_colon '
         @MOD_EX     @MOD_C                                  _
                     @MOD_LALT                 @MOD_SPC          @MOD_RALT
 )
@@ -79,11 +79,10 @@
                @MOD_LALT                     _          @MOD_RALT
 )
 
-;; TODO:
 (deflayer arrow
   _                                   _
   _      _       _    _    _    _    @ARROW_H    @ARROW_J    @ARROW_K    @ARROW_L    _    _
-    _           _
+    _           _                                       _
                 _                _         _
 )
 
