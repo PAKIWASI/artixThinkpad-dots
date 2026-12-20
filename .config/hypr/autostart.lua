@@ -13,6 +13,6 @@ hl.on("hyprland.start", function()
     hl.exec_cmd('hypridle')
     hl.exec_cmd('brightnessctl set 30%')    -- TODO: make a global var
 
-    -- TODO:
+    -- TODO: maube delay it a little
     hl.exec_cmd('bluetooth off')
 end)
