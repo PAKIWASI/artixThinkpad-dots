@@ -92,6 +92,8 @@ require("plugins.todo-comments")
 
 
 -- render-markdown
+vim.pack.add({ 'https://github.com/MeanderingProgrammer/render-markdown.nvim' })
+require("plugins.render-markdown")
 
 
 local disabled_built_ins = {
