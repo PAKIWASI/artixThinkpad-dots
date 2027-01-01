@@ -91,9 +91,7 @@ vim.pack.add({ "https://github.com/folke/todo-comments.nvim" })
 require("plugins.todo-comments")
 
 
--- markview.nivm
-vim.pack.add({ "https://github.com/OXY2DEV/markview.nvim" })
-require("plugins.markview")
+-- render-markdown
 
 
 local disabled_built_ins = {
