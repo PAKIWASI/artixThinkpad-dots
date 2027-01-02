@@ -58,7 +58,7 @@
       "src": "https://github.com/neovim/nvim-lspconfig"
     },
     "nvim-treesitter": {
-      "rev": "3ca18ed2ea06d79102f9996e06551a5af2ec1814",
+      "rev": "5f350119167fba19886f44a6361cf3b5379b8682",
       "src": "https://github.com/nvim-treesitter/nvim-treesitter",
       "version": "'main'"
     },
@@ -75,7 +75,7 @@
       "src": "https://github.com/stevearc/oil.nvim"
     },
     "render-markdown.nvim": {
-      "rev": "980585a14875971b375d7736e1ac35152834fce0",
+      "rev": "be730c90324bd2bd39af1e1b9cb5453cbde223fd",
       "src": "https://github.com/MeanderingProgrammer/render-markdown.nvim"
     },
     "snacks.nvim": {
